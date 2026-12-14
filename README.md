@@ -1,58 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+# AI Study Coach
+
+**Diagnose How You Study, Then Fix It**
+
+A Laravel + MySQL web-based study management system built for **BICS 2306 Software Engineering (Semester 1, 2026/2027 — Section 5)** at Kulliyyah of ICT, IIUM.
+
+<p>
+  <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3" />
+  <img src="https://img.shields.io/badge/MySQL-8.4-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8.4" />
+  <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5" />
+  <img src="https://img.shields.io/badge/Course-BICS%202306-0F766E?style=flat-square" alt="BICS 2306" />
 </p>
 
-## About Laravel
+</div>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**AI Study Coach** helps university students replace passive study habits (like rereading and highlighting) with **evidence-based learning techniques** (*Practice Testing, Spaced Practice, Elaborative Questioning, Self-Explanation, and Interleaving*). Study plans and flashcards are grounded strictly in each student's uploaded lecture notes and stored persistently in MySQL.
 
-## Learning Laravel
+## Core Modules (CRUD)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| # | Module | Route | Capabilities |
+| :-: | :--- | :--- | :--- |
+| **1** | **Study Habit Profile Management** | `/profiles` | 7-question study-habit quiz, evidence-based technique recommendations, full CRUD |
+| **2** | **Study Notes Management** | `/notes` | Organize subject lecture notes & key topics in MySQL, full CRUD |
+| **3** | **Weekly Study Plan Management** *(Main Use Case `UC-03`)* | `/plans` | Generate week-by-week schedules (<50 min blocks), adjust next 3 days from practice feedback, full CRUD |
+| **4** | **Flashcards & Practice Questions** | `/flashcards` | Create or auto-generate notes-grounded flashcards & questions with source citations, full CRUD |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Tech Stack
 
-## Agentic Development
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=php,laravel,mysql,html,css,bootstrap,git&perline=7" alt="Tech Stack" />
+</p>
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Framework:** Laravel (v13.x)
+- **Database:** MySQL (v8.4)
+- **Server:** Laragon / XAMPP
+- **Frontend:** PHP, HTML5, CSS3, Bootstrap 5.3
+- **Browser:** Google Chrome
 
+---
+
+## Quick Start
+
+### Option A: One-Click Launcher (Windows + Laragon)
+Double-click **`Start_AI_Study_Coach.bat`** in the repository root. It automatically:
+1. Starts **MySQL** on port `3306` (if not already running)
+2. Starts **Laravel** (`php artisan serve`) at `http://127.0.0.1:8000`
+3. Opens `http://127.0.0.1:8000` in **Google Chrome**
+
+### Option B: Manual Setup
 ```bash
-composer require laravel/boost --dev
+# 1. Install PHP dependencies
+composer install
 
-php artisan boost:install
+# 2. Configure environment
+cp .env.example .env
+php artisan key:generate
+
+# 3. Configure MySQL in .env (DB_CONNECTION=mysql, DB_DATABASE=ai_study_coach)
+#    and create the database in MySQL, then run migrations + sample seed data:
+php artisan migrate --seed
+
+# 4. Start the development server
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Then open **Google Chrome** at `http://127.0.0.1:8000`.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Project Structure
 
-## Code of Conduct
+```text
+ai-study-coach/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── StudyProfileController.php
+│   │   ├── StudyNoteController.php
+│   │   ├── WeeklyStudyPlanController.php
+│   │   └── FlashcardController.php
+│   └── Models/
+│       ├── StudyProfile.php
+│       ├── StudyNote.php
+│       ├── WeeklyStudyPlan.php
+│       └── Flashcard.php
+├── database/
+│   ├── migrations/2026_12_14_000001_create_study_coach_tables.php
+│   └── seeders/DatabaseSeeder.php
+├── resources/views/
+│   ├── layouts/app.blade.php
+│   ├── dashboard.blade.php
+│   ├── profiles/ | notes/ | plans/ | flashcards/
+├── routes/web.php
+└── Start_AI_Study_Coach.bat
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Group 7 — AuraMind (Section 5)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Name | Matric No. | Role |
+| :--- | :---: | :--- |
+| **Muhammad A'thif Uzair bin Shaedin** | `2514847` | Group Leader, Backend & Weekly Study Plan Module |
+| **Syahiran Naqeeb bin Sarifulnazwan** | `2515827` | Requirements & Study Habit Profile Module |
+| **Muhamad Ammar Wafiy bin Mohd Elmi Izha** | `2516641` | Architecture, Class Diagrams & Study Notes Module |
+| **Muhammad Izz Nazhan bin Yuhanis** | `2514135` | UI/UX Design & Flashcards Module |
+| **Umar bin Aziz** | `2517039` | Elicitation, QA Testing & Reflection |
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## References & Disclaimer
+
+- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
+- Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008). Learning styles: Concepts and evidence. *Psychological Science in the Public Interest*, 9(3), 105–119.
+
+> **Disclaimer:** Study plans and flashcards are study aids grounded in your uploaded notes; always verify against official course materials.
