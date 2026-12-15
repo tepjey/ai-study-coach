@@ -61,6 +61,7 @@ if errorlevel 1 (
         if not defined MYSQL_DATA (
             if exist "C:\laragon\bin\mysql" (
                 set "MYSQL_DATA=C:\laragon\data\mysql"
+                if not exist "!MYSQL_DATA!" mkdir "!MYSQL_DATA!"
                 echo Initializing MySQL data directory ^(first-time Laragon setup^)...
                 "%MYSQLD_BIN%" --initialize-insecure --datadir="!MYSQL_DATA!"
             )
@@ -77,7 +78,6 @@ if errorlevel 1 (
             if not errorlevel 1 goto :mysql_ready
             timeout /t 1 /nobreak >nul
         )
-        :mysql_ready
     ) else (
         echo [WARNING] MySQL is not running on port 3306. Please start MySQL from Laragon or XAMPP Control Panel.
         pause
@@ -85,6 +85,7 @@ if errorlevel 1 (
 ) else (
     echo MySQL is already running on port 3306.
 )
+:mysql_ready
 
 :: 4. First-time setup if downloaded from GitHub ZIP (vendor / .env / DB)
 pushd "%APP_DIR%"
