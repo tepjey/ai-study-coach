@@ -12,6 +12,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        if (StudyProfile::exists()) {
+            return;
+        }
+
         $profile = StudyProfile::create([
             'student_name' => "Muhammad A'thif Uzair",
             'challenge' => 'Procrastination and limited study time before exams',
