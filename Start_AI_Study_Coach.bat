@@ -54,17 +54,30 @@ if not defined MYSQL_BIN (
 
 echo Using PHP: %PHP_BIN%
 
-:: 3. Start MySQL if port 3306 is not already listening
+:: 3. Initialize MySQL data dir on fresh Laragon install if needed, then start MySQL
 netstat -ano | findstr ":3306 " >nul 2>&1
 if errorlevel 1 (
     if defined MYSQLD_BIN (
+        if not defined MYSQL_DATA (
+            if exist "C:\laragon\bin\mysql" (
+                set "MYSQL_DATA=C:\laragon\data\mysql"
+                echo Initializing MySQL data directory ^(first-time Laragon setup^)...
+                "%MYSQLD_BIN%" --initialize-insecure --datadir="!MYSQL_DATA!"
+            )
+        )
         echo Starting MySQL...
         if defined MYSQL_DATA (
-            start "MySQL - AI Study Coach" /min "%MYSQLD_BIN%" --datadir="%MYSQL_DATA%" --port=3306 --console
+            start "MySQL - AI Study Coach" /min "%MYSQLD_BIN%" --datadir="!MYSQL_DATA!" --port=3306 --console
         ) else (
             start "MySQL - AI Study Coach" /min "%MYSQLD_BIN%" --port=3306 --console
         )
-        timeout /t 3 /nobreak >nul
+        echo Waiting for MySQL on port 3306...
+        for /L %%W in (1,1,15) do (
+            netstat -ano | findstr ":3306 " >nul 2>&1
+            if not errorlevel 1 goto :mysql_ready
+            timeout /t 1 /nobreak >nul
+        )
+        :mysql_ready
     ) else (
         echo [WARNING] MySQL is not running on port 3306. Please start MySQL from Laragon or XAMPP Control Panel.
         pause
