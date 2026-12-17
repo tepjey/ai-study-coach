@@ -196,7 +196,10 @@ class WeeklyStudyPlanController extends Controller
         foreach ($lines as $line) {
             $clean = trim(ltrim($line, "-*#•0123456789. \t"));
             if (mb_strlen($clean) >= 4) {
-                $topics[] = mb_substr($clean, 0, 70);
+                $heading = str_contains($clean, ':')
+                    ? trim(explode(':', $clean, 2)[0])
+                    : $clean;
+                $topics[] = \Illuminate\Support\Str::limit($heading, 60);
             }
             if (count($topics) >= 8) {
                 break;
@@ -204,7 +207,7 @@ class WeeklyStudyPlanController extends Controller
         }
 
         if (empty($topics)) {
-            $topics[] = trim(mb_substr($content, 0, 60));
+            $topics[] = \Illuminate\Support\Str::limit(trim($content), 60);
         }
 
         return $topics;
